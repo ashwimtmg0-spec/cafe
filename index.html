@@ -10,67 +10,98 @@
     body {
       margin: 0;
       min-height: 100vh;
-      color: #111111;
-      background: #eef1f5;
+      color: #0f172a;
+      background: #eef2f7;
       overflow-x: hidden;
       position: relative;
-      padding: 20px 14px 44px 14px;
+      padding: 20px 14px 56px 14px;
       display: flex;
       flex-direction: column;
       align-items: center;
     }
 
+    /* Deep 3D Liquid-Glass + Floating Coffee Beans Scene */
     .bg-3d-scene {
       position: fixed;
       inset: 0;
       z-index: -1;
       overflow: hidden;
-      background: radial-gradient(circle at 20% 20%, #ffffff 0%, #e6ebf2 55%, #d6dde8 100%);
-      perspective: 1000px;
+      background: radial-gradient(circle at 18% 15%, #ffffff 0%, #e7edf5 55%, #d3dce8 100%);
+      perspective: 1100px;
     }
 
-    .liquid-wave {
+    .liquid-blob-1 {
       position: absolute;
-      width: 140%;
-      height: 140%;
-      top: -20%;
-      left: -20%;
-      border-radius: 42% 58% 65% 35% / 40% 35% 65% 60%;
-      background: linear-gradient(135deg, rgba(255,255,255,0.88), rgba(215,225,240,0.48), rgba(255,255,255,0.78));
-      backdrop-filter: blur(24px);
-      box-shadow: inset 0 0 60px rgba(255,255,255,0.9), 0 25px 60px rgba(15,23,42,0.08);
-      animation: liquidFlow 14s ease-in-out infinite alternate;
+      width: 440px;
+      height: 440px;
+      top: -90px;
+      left: -80px;
+      border-radius: 44% 56% 62% 38% / 42% 38% 62% 58%;
+      background: linear-gradient(145deg, rgba(255,255,255,0.95), rgba(214,225,240,0.52), rgba(255,255,255,0.85));
+      backdrop-filter: blur(28px);
+      box-shadow:
+        inset 0 2px 18px rgba(255,255,255,1),
+        inset 0 -14px 28px rgba(148,163,184,0.25),
+        0 28px 65px rgba(15,23,42,0.12);
+      animation: morphLiquid1 13s ease-in-out infinite alternate;
     }
 
-    .liquid-wave.second {
-      width: 120%;
-      height: 120%;
-      top: 10%;
-      left: -10%;
-      opacity: 0.72;
-      border-radius: 60% 40% 35% 65% / 55% 45% 55% 45%;
-      animation: liquidFlowReverse 18s ease-in-out infinite alternate;
+    .liquid-blob-2 {
+      position: absolute;
+      width: 480px;
+      height: 480px;
+      bottom: -120px;
+      right: -100px;
+      border-radius: 58% 42% 37% 63% / 52% 60% 40% 48%;
+      background: linear-gradient(135deg, rgba(255,255,255,0.9), rgba(203,218,238,0.56), rgba(255,255,255,0.8));
+      backdrop-filter: blur(30px);
+      box-shadow:
+        inset 0 2px 20px rgba(255,255,255,0.98),
+        inset 0 -16px 32px rgba(100,116,139,0.22),
+        0 30px 70px rgba(15,23,42,0.14);
+      animation: morphLiquid2 17s ease-in-out infinite alternate;
     }
 
-    @keyframes liquidFlow {
-      0% { transform: translate3d(-3%, -2%, 0) rotate(0deg) scale(1); }
-      50% { transform: translate3d(3%, 2%, 40px) rotate(8deg) scale(1.05); }
-      100% { transform: translate3d(-2%, 4%, -20px) rotate(-6deg) scale(1); }
+    .liquid-ribbon {
+      position: absolute;
+      width: 150%;
+      height: 220px;
+      top: 38%;
+      left: -25%;
+      border-radius: 50%;
+      background: linear-gradient(90deg, rgba(255,255,255,0.15), rgba(255,255,255,0.85), rgba(226,232,240,0.45), rgba(255,255,255,0.88));
+      filter: blur(8px);
+      transform: rotate(-11deg);
+      animation: ribbonFloat 15s ease-in-out infinite alternate;
     }
 
-    @keyframes liquidFlowReverse {
-      0% { transform: translate3d(4%, 2%, 0) rotate(12deg) scale(1); }
-      100% { transform: translate3d(-4%, -3%, 30px) rotate(-10deg) scale(1.06); }
+    @keyframes morphLiquid1 {
+      0% { transform: translate3d(0, 0, 0) rotate(0deg) scale(1); }
+      50% { transform: translate3d(26px, 22px, 45px) rotate(12deg) scale(1.06); }
+      100% { transform: translate3d(-14px, 34px, -20px) rotate(-8deg) scale(0.98); }
+    }
+
+    @keyframes morphLiquid2 {
+      0% { transform: translate3d(0, 0, 0) rotate(8deg) scale(1); }
+      100% { transform: translate3d(-28px, -26px, 40px) rotate(-14deg) scale(1.07); }
+    }
+
+    @keyframes ribbonFloat {
+      0% { transform: translate3d(-2%, 0, 0) rotate(-11deg); }
+      100% { transform: translate3d(2%, -18px, 20px) rotate(-7deg); }
     }
 
     .bean {
       position: absolute;
-      width: 26px;
-      height: 18px;
-      background: radial-gradient(circle at 35% 35%, #6f472b, #3b2212 75%);
+      width: 30px;
+      height: 20px;
+      background: radial-gradient(circle at 32% 30%, #7c4d2b, #3d2210 72%, #241207 100%);
       border-radius: 50%;
-      box-shadow: 0 10px 18px rgba(0,0,0,0.18), inset -3px -3px 6px rgba(0,0,0,0.45);
-      opacity: 0.78;
+      box-shadow:
+        0 14px 22px rgba(15,23,42,0.24),
+        inset -3px -4px 7px rgba(0,0,0,0.5),
+        inset 2px 2px 5px rgba(255,220,185,0.35);
+      opacity: 0.88;
       animation: floatBean linear infinite;
     }
 
@@ -80,32 +111,37 @@
       top: 50%;
       left: 12%;
       right: 12%;
-      height: 2px;
-      background: #241208;
+      height: 2.2px;
+      background: #1d0e05;
       transform: translateY(-50%) rotate(-8deg);
       border-radius: 2px;
     }
 
-    .b1 { top: 12%; left: 10%; animation-duration: 16s; }
-    .b2 { top: 28%; right: 12%; animation-duration: 20s; }
-    .b3 { bottom: 22%; left: 14%; animation-duration: 18s; }
-    .b4 { bottom: 15%; right: 16%; animation-duration: 22s; }
+    .b1 { top: 10%; left: 9%; animation-duration: 15s; }
+    .b2 { top: 24%; right: 10%; animation-duration: 19s; }
+    .b3 { top: 56%; left: 7%; animation-duration: 21s; }
+    .b4 { bottom: 16%; right: 11%; animation-duration: 18s; }
+    .b5 { bottom: 8%; left: 32%; animation-duration: 23s; }
 
     @keyframes floatBean {
       0% { transform: translate3d(0, 0, 0) rotate(0deg); }
-      50% { transform: translate3d(18px, -26px, 35px) rotate(180deg); }
+      50% { transform: translate3d(20px, -28px, 45px) rotate(180deg); }
       100% { transform: translate3d(0, 0, 0) rotate(360deg); }
     }
 
+    /* Liquid Glass Card */
     .glass-card {
       width: 100%;
-      max-width: 450px;
-      background: rgba(255, 255, 255, 0.76);
-      backdrop-filter: blur(18px) saturate(150%);
-      -webkit-backdrop-filter: blur(18px) saturate(150%);
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-      border-radius: 24px;
+      max-width: 460px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.58) 100%);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      box-shadow:
+        0 18px 40px rgba(15, 23, 42, 0.1),
+        inset 0 2px 2px rgba(255, 255, 255, 1),
+        inset 0 -3px 10px rgba(148, 163, 184, 0.18);
+      border-radius: 28px;
       padding: 20px;
       margin-bottom: 16px;
     }
@@ -117,50 +153,76 @@
       margin-bottom: 14px;
     }
 
-    .brand-title { font-size: 21px; font-weight: 800; color: #0f172a; margin: 0; }
+    .brand-title { font-size: 22px; font-weight: 800; color: #0f172a; margin: 0; letter-spacing: -0.3px; }
 
     .table-pill {
-      background: #111111;
+      background: linear-gradient(180deg, #1e293b 0%, #090d16 100%);
       color: #ffffff;
       font-size: 12px;
       font-weight: 700;
-      padding: 6px 12px;
+      padding: 7px 13px;
       border-radius: 999px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      box-shadow: 0 6px 16px rgba(15,23,42,0.22), inset 0 1px 1px rgba(255,255,255,0.3);
     }
 
     .menu-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(255, 255, 255, 0.7);
-      border: 1px solid rgba(255, 255, 255, 0.88);
-      border-radius: 16px;
-      padding: 12px 14px;
-      margin-bottom: 10px;
+      gap: 12px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.52));
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06), inset 0 1px 1px rgba(255,255,255,0.95);
+      border-radius: 20px;
+      padding: 10px 12px;
+      margin-bottom: 12px;
     }
 
-    .item-name { font-weight: 700; font-size: 15px; color: #111; }
-    .item-price { font-size: 13px; color: #475569; margin-top: 2px; font-weight: 600; }
+    .menu-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .food-thumb {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      object-fit: cover;
+      flex-shrink: 0;
+      box-shadow: 0 8px 16px rgba(15, 23, 42, 0.14), inset 0 1px 1px rgba(255,255,255,0.6);
+      border: 1.5px solid rgba(255,255,255,0.9);
+      background: #f8fafc;
+    }
+
+    .item-name { font-weight: 800; font-size: 15px; color: #0f172a; }
+    .item-price { font-size: 13px; color: #334155; margin-top: 3px; font-weight: 700; }
 
     .add-btn {
-      background: #111111;
+      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
       color: #ffffff;
       border: none;
-      padding: 9px 14px;
-      border-radius: 12px;
+      padding: 10px 14px;
+      border-radius: 14px;
       font-weight: 700;
       font-size: 13px;
       cursor: pointer;
+      box-shadow: 0 8px 16px rgba(15,23,42,0.2), inset 0 1px 1px rgba(255,255,255,0.25);
+      transition: transform 0.12s ease;
+      flex-shrink: 0;
     }
+
+    .add-btn:active { transform: scale(0.94); }
 
     input {
       width: 100%;
-      padding: 12px 14px;
-      border-radius: 14px;
-      border: 1px solid rgba(15, 23, 42, 0.14);
-      background: rgba(255, 255, 255, 0.94);
-      color: #111;
+      padding: 13px 15px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      background: rgba(255, 255, 255, 0.86);
+      box-shadow: inset 0 2px 6px rgba(15,23,42,0.06), 0 4px 12px rgba(15,23,42,0.04);
+      color: #0f172a;
       font-size: 15px;
       margin-bottom: 12px;
       outline: none;
@@ -169,22 +231,26 @@
     .order-btn {
       width: 100%;
       padding: 14px;
-      border-radius: 16px;
+      border-radius: 18px;
       border: none;
       background: linear-gradient(180deg, #1e293b 0%, #090d16 100%);
       color: #ffffff;
       font-size: 16px;
       font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 10px 22px rgba(0,0,0,0.22);
+      box-shadow: 0 12px 24px rgba(15,23,42,0.24), inset 0 1px 1px rgba(255,255,255,0.3);
+      transition: transform 0.12s ease;
     }
+
+    .order-btn:active { transform: scale(0.97); }
 
     .order-card {
       background: rgba(255,255,255,0.88);
-      border-left: 6px solid #111111;
-      border-radius: 18px;
+      border-left: 6px solid #0f172a;
+      border-radius: 20px;
       padding: 15px;
       margin-bottom: 12px;
+      box-shadow: 0 8px 20px rgba(15,23,42,0.06);
     }
 
     .done-btn {
@@ -199,10 +265,10 @@
     }
 
     .sound-btn {
-      background: #111;
+      background: #0f172a;
       color: #fff;
       border: none;
-      padding: 8px 14px;
+      padding: 9px 15px;
       border-radius: 12px;
       font-weight: 700;
       font-size: 12px;
@@ -217,12 +283,14 @@
 <body>
 
   <div class="bg-3d-scene">
-    <div class="liquid-wave"></div>
-    <div class="liquid-wave second"></div>
+    <div class="liquid-blob-1"></div>
+    <div class="liquid-blob-2"></div>
+    <div class="liquid-ribbon"></div>
     <div class="bean b1"></div>
     <div class="bean b2"></div>
     <div class="bean b3"></div>
     <div class="bean b4"></div>
+    <div class="bean b5"></div>
   </div>
 
   <!-- CUSTOMER VIEW -->
@@ -294,12 +362,26 @@
       });
     }
 
+    function makeFoodSvg(bg1, bg2, emoji) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${bg1}"/>
+            <stop offset="100%" stop-color="${bg2}"/>
+          </linearGradient>
+        </defs>
+        <rect width="120" height="120" rx="28" fill="url(#g)"/>
+        <text x="50%" y="56%" dominant-baseline="middle" text-anchor="middle" font-size="54">${emoji}</text>
+      </svg>`;
+      return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+    }
+
     const menuItems = [
-      { name: "Cappuccino", price: 180 },
-      { name: "Iced Americano", price: 160 },
-      { name: "Chicken Steam Momo", price: 220 },
-      { name: "Crispy Chicken Burger", price: 320 },
-      { name: "Peach Iced Tea", price: 150 }
+      { name: "Cappuccino", price: 180, img: makeFoodSvg("#f5e6d3", "#d7b18a", "☕") },
+      { name: "Iced Americano", price: 160, img: makeFoodSvg("#e2eef8", "#b5cde4", "🧊") },
+      { name: "Chicken Steam Momo", price: 220, img: makeFoodSvg("#fff1d6", "#f3cf93", "🥟") },
+      { name: "Crispy Chicken Burger", price: 320, img: makeFoodSvg("#ffe4cc", "#f5b47a", "🍔") },
+      { name: "Peach Iced Tea", price: 150, img: makeFoodSvg("#ffe0d6", "#f7b29e", "🍹") }
     ];
 
     let cart = [];
@@ -309,9 +391,12 @@
       const div = document.createElement("div");
       div.className = "menu-item";
       div.innerHTML = `
-        <div>
-          <div class="item-name">${item.name}</div>
-          <div class="item-price">Rs. ${item.price}</div>
+        <div class="menu-left">
+          <img class="food-thumb" src="${item.img}" alt="${item.name}">
+          <div>
+            <div class="item-name">${item.name}</div>
+            <div class="item-price">Rs. ${item.price}</div>
+          </div>
         </div>
         <button class="add-btn" onclick="addItem('${item.name}', ${item.price})">+ Add</button>
       `;
