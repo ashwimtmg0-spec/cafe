@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>COZY HIDEOUT</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <style>
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: #111111;
+      background: #eef1f5;
+      overflow-x: hidden;
+      position: relative;
+      padding: 20px 14px 44px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .bg-3d-scene {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      overflow: hidden;
+      background: radial-gradient(circle at 20% 20%, #ffffff 0%, #e6ebf2 55%, #d6dde8 100%);
+      perspective: 1000px;
+    }
+
+    .liquid-wave {
+      position: absolute;
+      width: 140%;
+      height: 140%;
+      top: -20%;
+      left: -20%;
+      border-radius: 42% 58% 65% 35% / 40% 35% 65% 60%;
+      background: linear-gradient(135deg, rgba(255,255,255,0.88), rgba(215,225,240,0.48), rgba(255,255,255,0.78));
+      backdrop-filter: blur(24px);
+      box-shadow: inset 0 0 60px rgba(255,255,255,0.9), 0 25px 60px rgba(15,23,42,0.08);
+      animation: liquidFlow 14s ease-in-out infinite alternate;
+    }
+
+    .liquid-wave.second {
+      width: 120%;
+      height: 120%;
+      top: 10%;
+      left: -10%;
+      opacity: 0.72;
+      border-radius: 60% 40% 35% 65% / 55% 45% 55% 45%;
+      animation: liquidFlowReverse 18s ease-in-out infinite alternate;
+    }
+
+    @keyframes liquidFlow {
+      0% { transform: translate3d(-3%, -2%, 0) rotate(0deg) scale(1); }
+      50% { transform: translate3d(3%, 2%, 40px) rotate(8deg) scale(1.05); }
+      100% { transform: translate3d(-2%, 4%, -20px) rotate(-6deg) scale(1); }
+    }
+
+    @keyframes liquidFlowReverse {
+      0% { transform: translate3d(4%, 2%, 0) rotate(12deg) scale(1); }
+      100% { transform: translate3d(-4%, -3%, 30px) rotate(-10deg) scale(1.06); }
+    }
+
+    .bean {
+      position: absolute;
+      width: 26px;
+      height: 18px;
+      background: radial-gradient(circle at 35% 35%, #6f472b, #3b2212 75%);
+      border-radius: 50%;
+      box-shadow: 0 10px 18px rgba(0,0,0,0.18), inset -3px -3px 6px rgba(0,0,0,0.45);
+      opacity: 0.78;
+      animation: floatBean linear infinite;
+    }
+
+    .bean::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 12%;
+      right: 12%;
+      height: 2px;
+      background: #241208;
+      transform: translateY(-50%) rotate(-8deg);
+      border-radius: 2px;
+    }
+
+    .b1 { top: 12%; left: 10%; animation-duration: 16s; }
+    .b2 { top: 28%; right: 12%; animation-duration: 20s; }
+    .b3 { bottom: 22%; left: 14%; animation-duration: 18s; }
+    .b4 { bottom: 15%; right: 16%; animation-duration: 22s; }
+
+    @keyframes floatBean {
+      0% { transform: translate3d(0, 0, 0) rotate(0deg); }
+      50% { transform: translate3d(18px, -26px, 35px) rotate(180deg); }
+      100% { transform: translate3d(0, 0, 0) rotate(360deg); }
+    }
+
+    .glass-card {
+      width: 100%;
+      max-width: 450px;
+      background: rgba(255, 255, 255, 0.76);
+      backdrop-filter: blur(18px) saturate(150%);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      border-radius: 24px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .brand-title { font-size: 21px; font-weight: 800; color: #0f172a; margin: 0; }
+
+    .table-pill {
+      background: #111111;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .menu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .item-name { font-weight: 700; font-size: 15px; color: #111; }
+    .item-price { font-size: 13px; color: #475569; margin-top: 2px; font-weight: 600; }
+
+    .add-btn {
+      background: #111111;
+      color: #ffffff;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      background: rgba(255, 255, 255, 0.94);
+      color: #111;
+      font-size: 15px;
+      margin-bottom: 12px;
+      outline: none;
+    }
+
+    .order-btn {
+      width: 100%;
+      padding: 14px;
+      border-radius: 16px;
+      border: none;
+      background: linear-gradient(180deg, #1e293b 0%, #090d16 100%);
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(0,0,0,0.22);
+    }
+
+    .order-card {
+      background: rgba(255,255,255,0.88);
+      border-left: 6px solid #111111;
+      border-radius: 18px;
+      padding: 15px;
+      margin-bottom: 12px;
+    }
+
+    .done-btn {
+      background: #16a34a;
+      color: #fff;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .sound-btn {
+      background: #111;
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+
+    .hidden { display: none; }
+    #qr-box { display: flex; justify-content: center; margin: 14px 0; }
+  </style>
+</head>
+<body>
+
+  <div class="bg-3d-scene">
+    <div class="liquid-wave"></div>
+    <div class="liquid-wave second"></div>
+    <div class="bean b1"></div>
+    <div class="bean b2"></div>
+    <div class="bean b3"></div>
+    <div class="bean b4"></div>
+  </div>
+
+  <!-- CUSTOMER VIEW -->
+  <div id="customer-view" style="width:100%; display:flex; flex-direction:column; align-items:center;">
+    <div class="glass-card">
+      <div class="header-row">
+        <h1 class="brand-title">☕ COZY HIDEOUT</h1>
+        <span class="table-pill" id="header-table">Select Table</span>
+      </div>
+      <div id="menu-list"></div>
+    </div>
+
+    <div class="glass-card">
+      <h3 style="margin:0 0 10px 0;">🛒 तपाईंको अर्डर (<span id="total-price">Rs. 0</span>)</h3>
+      <div id="cart-items" style="margin-bottom: 12px; font-size: 14px; color: #334155;">अझै कुनै आइटम छानिएको छैन।</div>
+      <input type="text" id="table-no" placeholder="टेबल नम्बर (जस्तै: Table 01)">
+      <button class="order-btn" onclick="placeOrder()">Place Order Now</button>
+    </div>
+  </div>
+
+  <!-- ADMIN VIEW (?admin=1 वा #admin खोल्दा मात्र देखिन्छ) -->
+  <div id="admin-view" class="hidden" style="width:100%; display:flex; flex-direction:column; align-items:center;">
+    <div class="glass-card" style="text-align:center;">
+      <h2 style="margin:0;">🔔 Live Counter Orders</h2>
+      <div style="font-size:13px; color:#475569; margin-top:4px;">● Firebase Realtime Connected</div>
+      <button class="sound-btn" onclick="enableSound()">🔊 Sound Alert Test / On</button>
+    </div>
+
+    <div class="glass-card">
+      <div id="orders-list"></div>
+    </div>
+
+    <div class="glass-card">
+      <h3 style="margin:0 0 10px 0;">📱 Table QR Generator</h3>
+      <input type="text" id="qr-table-input" value="Table 01" placeholder="टेबल नम्बर (जस्तै: Table 01)">
+      <button class="order-btn" onclick="generateTableQR()">QR बनाऊ</button>
+      <div id="qr-box"></div>
+      <div id="qr-link-text" style="font-size:12px; color:#475569; word-break:break-all; text-align:center;"></div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getDatabase, ref, push, onValue, remove } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+    const firebaseConfig = {
+      databaseURL: "https://cozy-hideout-menu-default-rtdb.firebaseio.com"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    const params = new URLSearchParams(window.location.search);
+    const isAdmin = params.get("admin") === "1" || window.location.hash === "#admin";
+
+    if (isAdmin) {
+      document.getElementById("customer-view").classList.add("hidden");
+      document.getElementById("admin-view").classList.remove("hidden");
+      startAdminListeners();
+      generateTableQR();
+    } else {
+      const tableFromQR = params.get("table");
+      if (tableFromQR) {
+        document.getElementById("table-no").value = tableFromQR;
+        document.getElementById("header-table").innerText = tableFromQR;
+      }
+      document.getElementById("table-no").addEventListener("input", (e) => {
+        document.getElementById("header-table").innerText = e.target.value.trim() || "Select Table";
+      });
+    }
+
+    const menuItems = [
+      { name: "Cappuccino", price: 180 },
+      { name: "Iced Americano", price: 160 },
+      { name: "Chicken Steam Momo", price: 220 },
+      { name: "Crispy Chicken Burger", price: 320 },
+      { name: "Peach Iced Tea", price: 150 }
+    ];
+
+    let cart = [];
+    const menuListEl = document.getElementById("menu-list");
+
+    menuItems.forEach((item) => {
+      const div = document.createElement("div");
+      div.className = "menu-item";
+      div.innerHTML = `
+        <div>
+          <div class="item-name">${item.name}</div>
+          <div class="item-price">Rs. ${item.price}</div>
+        </div>
+        <button class="add-btn" onclick="addItem('${item.name}', ${item.price})">+ Add</button>
+      `;
+      menuListEl.appendChild(div);
+    });
+
+    window.addItem = (name, price) => {
+      cart.push({ name, price });
+      renderCart();
+    };
+
+    function renderCart() {
+      const cartEl = document.getElementById("cart-items");
+      const totalEl = document.getElementById("total-price");
+      if (cart.length === 0) {
+        cartEl.innerHTML = "अझै कुनै आइटम छानिएको छैन।";
+        totalEl.innerText = "Rs. 0";
+        return;
+      }
+      let total = 0;
+      cartEl.innerHTML = cart.map((c) => {
+        total += c.price;
+        return `• ${c.name} — Rs. ${c.price}`;
+      }).join("<br>");
+      totalEl.innerText = `Rs. ${total}`;
+    }
+
+    window.placeOrder = () => {
+      const tableVal = document.getElementById("table-no").value.trim();
+      if (!tableVal) return alert("कृपया टेबल नम्बर हाल्नुहोस्!");
+      if (cart.length === 0) return alert("कम्तीमा एउटा आइटम छान्नुहोस्!");
+
+      const totalAmount = cart.reduce((sum, item) => sum + item.price, 0);
+
+      push(ref(db, "orders"), {
+        table: tableVal,
+        items: cart,
+        total: totalAmount,
+        time: new Date().toLocaleTimeString()
+      }).then(() => {
+        alert("✅ अर्डर पठाइयो! तपाईंको अर्डर तयार हुँदैछ।");
+        cart = [];
+        renderCart();
+      }).catch((err) => {
+        alert("एरर आयो: " + err.message);
+      });
+    };
+
+    let soundEnabled = false;
+    let lastCount = 0;
+
+    function playBeep() {
+      if (!soundEnabled) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.frequency.value = 880;
+        gain.gain.value = 0.2;
+        osc.start();
+        setTimeout(() => { osc.stop(); ctx.close(); }, 220);
+      } catch (e) {}
+    }
+
+    window.enableSound = () => {
+      soundEnabled = true;
+      playBeep();
+      alert("🔊 Sound alert अन भयो!");
+    };
+
+    function startAdminListeners() {
+      onValue(ref(db, "orders"), (snapshot) => {
+        const listEl = document.getElementById("orders-list");
+        listEl.innerHTML = "";
+        const data = snapshot.val();
+
+        if (!data) {
+          lastCount = 0;
+          listEl.innerHTML = "<p style='text-align:center; color:#64748b;'>अहिले कुनै नयाँ अर्डर आएको छैन।</p>";
+          return;
+        }
+
+        const keys = Object.keys(data);
+        if (keys.length > lastCount) {
+          playBeep();
+        }
+        lastCount = keys.length;
+
+        keys.reverse().forEach((key) => {
+          const order = data[key];
+          const itemsHtml = (order.items || []).map(i => `<li>${i.name} — Rs. ${i.price}</li>`).join("");
+          listEl.innerHTML += `
+            <div class="order-card">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <strong style="font-size:18px;">📍 ${order.table}</strong>
+                <span style="font-size:12px; color:#64748b;">${order.time || ""}</span>
+              </div>
+              <ul style="padding-left:18px; margin:10px 0;">${itemsHtml}</ul>
+              <div style="font-weight:700; font-size:14px;">जम्मा: Rs. ${order.total || 0}</div>
+              <button class="done-btn" onclick="markDone('${key}')">✔ Completed</button>
+            </div>
+          `;
+        });
+      });
+    }
+
+    window.markDone = (key) => {
+      remove(ref(db, `orders/${key}`));
+    };
+
+    window.generateTableQR = () => {
+      const tbl = document.getElementById("qr-table-input").value.trim() || "Table 01";
+      const baseUrl = window.location.origin + window.location.pathname;
+      const fullLink = `${baseUrl}?table=${encodeURIComponent(tbl)}`;
+      const qrBox = document.getElementById("qr-box");
+      qrBox.innerHTML = "";
+      new QRCode(qrBox, { text: fullLink, width: 170, height: 170 });
+      document.getElementById("qr-link-text").innerText = fullLink;
+    };
+  </script>
+</body>
+</html>
